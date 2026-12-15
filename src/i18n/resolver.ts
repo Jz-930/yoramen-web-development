@@ -401,6 +401,6 @@ export async function resolveTranslation<T>(
     entries,
     blocks,
     fallbackBlocks,
-    decision: decidePageFallback(fallbackBlocks),
+    decision: decidePageFallback(fallbackBlocks, bundleHealth.status === "valid"),
   };
 }

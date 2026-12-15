@@ -39,6 +39,7 @@ import type {
 export type ServerTextTranslator = {
   locale: SupportedLocale;
   text: (source: string) => string;
+  menuItemText: (documentId: string | undefined, source: string) => string;
   deep: <T>(value: T) => T;
   remoteBundleLoaded: boolean;
   pageDecision: (englishPathname: string) => PageFallbackDecision;
@@ -171,7 +172,7 @@ function unavailableRuntimeDecision(): PageFallbackDecision {
     all: ["runtime.translation-data"],
     critical: ["runtime.translation-data"],
     ordinary: [],
-  });
+  }, false);
 }
 
 function resolveRuntimeEntry(
@@ -316,6 +317,7 @@ async function buildServerTextTranslator(
     return {
       locale,
       text: (source) => source,
+      menuItemText: (_, source) => source,
       deep: <T>(value: T) => value,
       remoteBundleLoaded: false,
       pageDecision: () => ({ action: "render-localized", blockIds: [] }),
@@ -328,6 +330,7 @@ async function buildServerTextTranslator(
     return {
       locale,
       text,
+      menuItemText: (_, source) => text(source),
       deep: <T>(value: T) => deepTranslate(value, text),
       remoteBundleLoaded: false,
       pageDecision: unavailableRuntimeDecision,
@@ -367,19 +370,31 @@ async function buildServerTextTranslator(
   );
   await markNextContentTransition(decisions.flatMap(decision =>
     decision.expiresAt ? [decision.expiresAt] : []));
-  resolveAmbiguousSources(decisions);
+  // Two dishes can share a description or price. Resolve each dish by its
+  // document ID so one untranslated dish cannot block an unrelated card.
+  const sharedDecisions = decisions.filter(d => d.sourceEntry.sourceDocumentType !== "menuItem");
+  resolveAmbiguousSources(sharedDecisions);
 
   const blocks = aggregateRuntimeBlocks(decisions);
   const unavailableBlockIds = new Set(
     blocks.filter((block) => block.unavailable).map((block) => block.blockId),
   );
+  const menuTranslations = new Map<string, Map<string, string>>();
+  for (const { sourceEntry, globalBlockId, normalizedSource, value } of decisions) {
+    const id = sourceEntry.sourceDocumentId;
+    if (sourceEntry.sourceDocumentType !== "menuItem" || !id || value === undefined ||
+        unavailableBlockIds.has(globalBlockId)) continue;
+    const item = menuTranslations.get(id) ?? new Map<string, string>();
+    item.set(normalizedSource, value);
+    menuTranslations.set(id, item);
+  }
   const blockedSources = new Set(
-    decisions
+    sharedDecisions
       .filter((decision) => unavailableBlockIds.has(decision.globalBlockId))
       .map((decision) => decision.normalizedSource),
   );
   const translatedBySource = new Map<string, string>();
-  for (const decision of decisions) {
+  for (const decision of sharedDecisions) {
     if (
       decision.available &&
       decision.value !== undefined &&
@@ -401,6 +416,9 @@ async function buildServerTextTranslator(
   return {
     locale,
     text,
+    menuItemText: (id, source) => id && !previewCanUseBundledCopy
+      ? menuTranslations.get(id)?.get(normalizeSourceText(source)) ?? source
+      : text(source),
     deep: <T>(value: T) => deepTranslate(value, text),
     remoteBundleLoaded: bundle !== null,
     pageDecision: (englishPathname) =>

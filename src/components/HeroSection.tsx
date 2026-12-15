@@ -95,7 +95,7 @@ export default function HeroSection({
   return (
     <section
       ref={heroRef}
-      className={`relative min-h-[95vh] flex items-center justify-center bg-white pt-24 overflow-hidden ${
+      className={`relative min-h-[95vh] flex items-center justify-center bg-white pt-24 md:pb-24 overflow-hidden ${
         locale === "fr-CA" ? "md:min-h-[820px]" : ""
       }`}
     >
@@ -143,7 +143,7 @@ export default function HeroSection({
           </motion.div>
 
           <motion.h1
-            className="text-5xl md:text-6xl lg:text-7xl font-serif text-sumi mb-6 leading-[1.1] tracking-tight"
+            className="text-5xl md:text-6xl xl:text-7xl font-serif text-sumi mb-6 leading-[1.1] tracking-tight text-balance"
             {...fadeSlideUp(0.25)}
           >
             {headlineLine1} <br />

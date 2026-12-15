@@ -105,7 +105,7 @@ const fallbackMenuCategories: MenuCategoryContent[] = [
 ];
 
 export default async function MenuPage({ locale = SOURCE_LOCALE }: { locale?: SupportedLocale } = {}) {
-    const t = (await createServerTextTranslator(locale)).text;
+    const { text: t, menuItemText } = await createServerTextTranslator(locale);
     const cmsContent = await fetchMenuCmsContent();
     const pageContent = {
         eyebrow: t(textOr(cmsContent.page?.eyebrow, fallbackMenuPage.eyebrow)),
@@ -135,13 +135,16 @@ export default async function MenuPage({ locale = SOURCE_LOCALE }: { locale?: Su
         ...category,
         name: t(category.name),
         description: category.description ? t(category.description) : category.description,
-        items: category.items.map((item) => ({
-            ...item,
-            name: t(item.name),
-            desc: item.desc ? t(item.desc) : item.desc,
-            price: item.price ? t(item.price) : item.price,
-            tags: item.tags?.map(t),
-        })),
+        items: category.items.map((item) => {
+            const translate = (source: string) => menuItemText(item._id, source);
+            return {
+                ...item,
+                name: translate(item.name),
+                desc: item.desc ? translate(item.desc) : item.desc,
+                price: item.price ? translate(item.price) : item.price,
+                tags: item.tags?.map(translate),
+            };
+        }),
     }));
 
     return (

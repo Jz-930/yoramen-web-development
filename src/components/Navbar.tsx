@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { Globe2, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import {
   SOURCE_LOCALE,
@@ -86,18 +86,14 @@ export default function Navbar({
     window.location.assign(`${targetPath}${suffix}`);
   };
 
-  const languageSelector = (mobile = false) => (
-    <label className={mobile ? "mt-2" : "shrink-0"}>
-      <span className="sr-only">{t("Language")}</span>
+  const languageSelector = (
+    <label className="relative shrink-0">
+      <Globe2 size={16} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-stone" />
       <select
         value={locale}
         onChange={(event) => switchLocale(event.target.value as SupportedLocale)}
         aria-label={t("Language")}
-        className={
-          mobile
-            ? "rounded-full border border-light-border bg-white px-5 py-2.5 text-sm tracking-[0.08em] text-sumi"
-            : "rounded-full border border-stone/20 bg-white/70 px-3 py-2 text-[12px] tracking-[0.08em] text-sumi outline-none transition-colors hover:border-stone/50"
-        }
+        className="rounded-full border border-stone/30 bg-white/90 pl-9 pr-2 h-10 text-sm text-sumi cursor-pointer transition-colors hover:border-stone/60 focus-visible:outline-brand-red"
       >
         <option value={SOURCE_LOCALE}>EN</option>
         {enabledLocales.includes("fr-CA") && <option value="fr-CA">FR</option>}
@@ -122,8 +118,8 @@ export default function Navbar({
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <Link href={localizeInternalHref("/", locale)} className="flex items-center">
+        <div className="flex items-center gap-3 sm:gap-5">
+          <Link href={localizeInternalHref("/", locale)} className="flex items-center mr-auto min-w-0">
             <Image
               src={logoSrc}
               alt={logoAlt}
@@ -134,7 +130,7 @@ export default function Navbar({
             />
           </Link>
 
-          <nav className={`hidden md:flex items-center ${showLanguageSelector ? "gap-5 lg:gap-7" : "gap-8"}`}>
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-7 whitespace-nowrap">
             {navLinks.map((link, index) => (
               <Link
                 key={`${link.href}-${index}`}
@@ -154,11 +150,11 @@ export default function Navbar({
             >
               {primaryCta.label}
             </Link>
-            {showLanguageSelector && languageSelector()}
           </nav>
 
+          {showLanguageSelector && languageSelector}
           <button
-            className="md:hidden text-sumi"
+            className="lg:hidden text-sumi"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={t("Toggle navigation menu")}
           >
@@ -168,7 +164,7 @@ export default function Navbar({
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden bg-rice-paper/95 backdrop-blur-lg absolute top-full left-0 w-full h-screen flex flex-col pt-12 px-8 gap-7 items-center border-t border-light-border">
+        <div className="lg:hidden bg-rice-paper/95 backdrop-blur-lg absolute top-full left-0 w-full h-[calc(100dvh-100%)] overflow-y-auto flex flex-col py-10 px-8 gap-7 items-center border-t border-light-border">
           {navLinks.map((link, index) => (
             <Link
               key={`${link.href}-${index}`}
@@ -190,7 +186,6 @@ export default function Navbar({
           >
             {primaryCta.label}
           </Link>
-          {showLanguageSelector && languageSelector(true)}
         </div>
       )}
     </header>

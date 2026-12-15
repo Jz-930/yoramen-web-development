@@ -1,3 +1,4 @@
+import { CMS_ROWS } from "./cms-copy";
 import type { SupportedLocale, TargetLocale } from "./locales";
 
 export const BASELINE_ID = "yoramen-v1-2026-07-11" as const;
@@ -72,16 +73,16 @@ const BASELINE_ROWS = [
   ["Freshly Made 路 Boldly Flavored", "Préparé minute — intensément savoureux", "新鮮現做・風味鮮明", "できたて、ひときわ豊かな味わい"],
   ["Freshly Made 璺?Boldly Flavored", "Préparé minute — intensément savoureux", "新鮮現做・風味鮮明", "できたて、ひときわ豊かな味わい"],
   ["A ramen bowl", "Un bol de ramen", "一碗拉麵", "一杯のラーメンに"],
-  ["with actual soul.", "qui a une vraie âme.", "盛著真正的靈魂。", "本物の心を込めて。"],
+  ["with actual soul.", "Du cœur dans chaque bol.", "每碗都用心。", "心を込めて。"],
   ["Slow-simmered, made to order, and layered with flavor. We turned delicious into a daily standard.", "Mijoté longuement, préparé sur commande et riche en nuances. Ici, le délicieux est notre norme de tous les jours.", "慢火熬煮、現點現做，層層堆疊出鮮明風味。我們把好吃，變成每天的標準。", "じっくり炊き、注文ごとに仕上げ、旨みを幾層にも重ねる。おいしさを、毎日の当たり前にしました。"],
   ["Slow-simmered, made to order, and layered with flavor. We turned \"delicious\" into a daily standard.", "Mijoté longuement, préparé sur commande et riche en nuances. Ici, le délicieux est notre norme de tous les jours.", "慢火熬煮、現點現做，層層堆疊出鮮明風味。我們把好吃，變成每天的標準。", "じっくり炊き、注文ごとに仕上げ、旨みを幾層にも重ねる。おいしさを、毎日の当たり前にしました。"],
   ["Fresh Prep Daily", "Préparé frais chaque jour", "每日新鮮備料", "毎日新鮮仕込み"],
   ["Signature Flavor", "Saveur signature", "招牌風味", "自慢の味"],
   ["Authentic Craft", "Savoir-faire authentique", "道地手藝", "確かな職人技"],
   ["Our Philosophy", "Notre philosophie", "我們的理念", "私たちのこだわり"],
-  ["A ramen house", "Une maison de ramen", "一家拉麵店", "味を真ん中に据えた"],
+  ["A ramen house", "Une maison de ramen", "一家拉麵店", "私たちのラーメン店"],
   ["A ramen house built around flavor.", "Une maison de ramen pensée autour du goût.", "一間以風味為核心的拉麵店。", "味を真ん中に据えたラーメン店。"],
-  ["built around flavor.", "pensée autour du goût.", "以風味為核心。", "ラーメン店。"],
+  ["built around flavor.", "Le goût avant tout.", "只為這一口好滋味。", "おいしさへのこだわり。"],
   ["We believe a great ramen bowl should do more than fill you up. It should make you feel genuinely taken care of in the middle of a busy day.", "Pour nous, un excellent ramen ne fait pas que rassasier. Il doit aussi offrir une vraie pause réconfortante au cœur d’une journée bien remplie.", "我們相信，一碗好拉麵不只要讓人吃飽，也該在忙碌的一天裡，讓你感受到被好好照顧。", "おいしいラーメンは、ただお腹を満たすだけではない。忙しい一日の途中で、ほっと大切にされていると感じられる一杯でありたいと考えています。"],
   ["From broth to noodles to toppings, we never cut corners. Every ingredient is deliberately chosen and meticulously prepared.", "Du bouillon aux nouilles jusqu’aux garnitures, aucun raccourci. Chaque ingrédient est choisi avec intention et préparé avec précision.", "從湯頭、麵條到配料，我們從不取巧。每一樣食材都經過用心挑選與細緻準備。", "スープから麺、具材まで、決して手を抜きません。すべての素材を吟味し、丁寧に仕込んでいます。"],
   ["Discover Our Story", "Découvrir notre histoire", "了解我們的故事", "私たちの物語を見る"],
@@ -336,7 +337,7 @@ const BASELINE_ROWS = [
 
 function buildLocaleTable(localeIndex: 1 | 2 | 3): Record<string, string> {
   return Object.fromEntries(
-    BASELINE_ROWS.map((row) => [row[0], row[localeIndex]]),
+    [...BASELINE_ROWS, ...CMS_ROWS].map((row) => [row[0], row[localeIndex]]),
   );
 }
 

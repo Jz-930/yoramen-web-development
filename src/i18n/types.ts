@@ -105,10 +105,10 @@ export type FallbackBlockSets = {
 
 export type PageFallbackDecision =
   | { action: "render-localized"; blockIds: readonly [] }
-  | { action: "in-place-english"; blockIds: readonly [string] }
+  | { action: "in-place-english"; blockIds: readonly string[] }
   | {
       action: "redirect-to-english";
-      reason: "critical-block-unavailable" | "multiple-ordinary-blocks-unavailable";
+      reason: "translation-data-unavailable";
       blockIds: readonly string[];
     };
 

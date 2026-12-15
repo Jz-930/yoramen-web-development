@@ -13,6 +13,7 @@ export const MENU_CATEGORIES_WITH_ITEMS_QUERY = `*[_type == "menuCategory" && vi
   "name": title,
   description,
   "items": *[_type == "menuItem" && references(^._id) && available != false] | order(sortOrder asc, name asc) {
+    _id,
     name,
     "desc": description,
     price,

@@ -119,6 +119,7 @@ export type MenuPageContent = {
 };
 
 export type MenuItemContent = {
+  _id?: string;
   name: string;
   desc?: string;
   price?: string;
